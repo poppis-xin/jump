@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>霓虹跳一跳</title>
+  <meta name="description" content="跳一跳风格的霓虹网页版小游戏。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <main class="shell">
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Hold. Release. Commit.</p>
+        <h1>霓虹跳一跳</h1>
+        <p class="lede">
+          按住蓄力，松手起跳。踩中平台继续，落在中心拿完美分，连续完美会进入霓虹狂热。
+          有的平台会滑动，有的会呼吸伸缩，还有金色平台专门喂分。
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <article class="stat-card">
+          <span>分数</span>
+          <strong id="scoreValue">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>连跳</span>
+          <strong id="comboValue">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>最高分</span>
+          <strong id="bestValue">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="layout">
+      <section class="panel stage-panel">
+        <div class="stage-head">
+          <div>
+            <p class="eyebrow">Stage Feed</p>
+            <h2 id="statusTitle">按开始，先跳第一下</h2>
+            <p id="statusText" class="status-text">触屏或鼠标都行。按住舞台蓄力，松手起跳，空格键也可操作。</p>
+          </div>
+          <div class="actions">
+            <button id="startBtn" class="primary" type="button">开始</button>
+            <button id="resetBtn" class="ghost" type="button">清空纪录</button>
+          </div>
+        </div>
+
+        <div id="stageFrame" class="stage-frame">
+          <canvas id="gameCanvas" aria-label="跳跃游戏画布"></canvas>
+          <div class="legend">
+            <span class="chip normal">普通</span>
+            <span class="chip moving">移动</span>
+            <span class="chip pulse">呼吸</span>
+            <span class="chip bonus">暴富</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel side-panel">
+          <p class="eyebrow">Run Stats</p>
+          <div class="meter-group">
+            <div class="meter-card">
+              <span>完美槽</span>
+              <div class="meter-track">
+                <div id="perfectBar" class="meter-fill"></div>
+              </div>
+              <strong id="perfectValue">0 / 3</strong>
+            </div>
+            <div class="meter-card">
+              <span>狂热剩余</span>
+              <div class="meter-track">
+                <div id="feverBar" class="meter-fill alt"></div>
+              </div>
+              <strong id="feverValue">0</strong>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <div>
+              <span>完美落点</span>
+              <strong id="perfectCountValue">0</strong>
+            </div>
+            <div>
+              <span>特殊平台</span>
+              <strong id="specialCountValue">0</strong>
+            </div>
+            <div>
+              <span>当前称号</span>
+              <strong id="rankValue">围观群众</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel side-panel">
+          <div class="side-head">
+            <div>
+              <p class="eyebrow">Recent Runs</p>
+              <h3>最近战绩</h3>
+            </div>
+          </div>
+          <ul id="historyList" class="history-list empty">
+            <li>还没有战绩，先跳一局。</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <template id="historyItemTemplate">
+    <li class="history-item">
+      <div>
+        <strong class="history-score"></strong>
+        <p class="history-meta"></p>
+      </div>
+      <span class="history-rank"></span>
+    </li>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>

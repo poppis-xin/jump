@@ -1,0 +1,384 @@
+:root {
+  --bg-1: #06111d;
+  --bg-2: #1a1030;
+  --panel: rgba(8, 13, 25, 0.78);
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #f5f2eb;
+  --muted: rgba(245, 242, 235, 0.7);
+  --cyan: #4ce6ff;
+  --lime: #d8ff3e;
+  --hot: #ff6a3d;
+  --gold: #ffd65a;
+  --pink: #ff5fd2;
+  --shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(76, 230, 255, 0.16), transparent 24%),
+    radial-gradient(circle at 80% 12%, rgba(255, 106, 61, 0.18), transparent 26%),
+    radial-gradient(circle at 55% 80%, rgba(216, 255, 62, 0.12), transparent 34%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: var(--text);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(24px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.orb-a {
+  top: -4rem;
+  right: -3rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(76, 230, 255, 0.2);
+}
+
+.orb-b {
+  bottom: 2rem;
+  left: -4rem;
+  width: 16rem;
+  height: 16rem;
+  background: rgba(255, 95, 210, 0.18);
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1220px, calc(100% - 28px));
+  margin: 24px auto 40px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 20px;
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  margin-top: 8px;
+  font-family: "Permanent Marker", cursive;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 0.95;
+  color: var(--lime);
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 16px 0 0;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.stat-card,
+.meter-card,
+.mini-grid > div,
+.history-item {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 118px;
+  padding: 18px;
+}
+
+.stat-card span,
+.meter-card span,
+.mini-grid span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.stat-card strong {
+  margin-top: 8px;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.78fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.stage-panel,
+.side-panel {
+  padding: 22px;
+}
+
+.stage-head,
+.actions,
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.status-text {
+  margin: 10px 0 0;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--hot), #ff9a4f);
+  color: #fff8f0;
+  box-shadow: 0 14px 30px rgba(255, 106, 61, 0.25);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.stage-frame {
+  position: relative;
+  margin-top: 18px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at top, rgba(76, 230, 255, 0.12), transparent 32%),
+    radial-gradient(circle at bottom, rgba(255, 106, 61, 0.12), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 560px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.legend {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+}
+
+.chip.normal {
+  color: #fff0e5;
+}
+
+.chip.moving {
+  color: var(--cyan);
+}
+
+.chip.pulse {
+  color: var(--pink);
+}
+
+.chip.bonus {
+  color: var(--gold);
+}
+
+.side-column {
+  display: grid;
+  gap: 20px;
+}
+
+.meter-group {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.meter-card {
+  padding: 16px;
+}
+
+.meter-track {
+  margin-top: 10px;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cyan), var(--lime));
+  transition: width 180ms ease;
+}
+
+.meter-fill.alt {
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+}
+
+.meter-card strong {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mini-grid > div {
+  padding: 14px;
+}
+
+.mini-grid strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.35rem;
+}
+
+.history-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.history-list.empty li {
+  color: var(--muted);
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+}
+
+.history-score {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.history-meta {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.history-rank {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 18px, 100%);
+    margin: 16px auto 24px;
+  }
+
+  .hero,
+  .stage-panel,
+  .side-panel {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-head,
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #gameCanvas {
+    height: 500px;
+  }
+}
